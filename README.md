@@ -2,5 +2,5 @@
 
 Retired sailor.
 
-[WEB](https://antoine-beltra.github.io/) · [SMS](sms:+19179671980) · @beltrantoine67
+[WEB](https://antoine-beltra.github.io/) · [SMS](sms:+19179671980) · beltrantoine.67
 
