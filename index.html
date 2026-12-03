@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="gGFF9U-gGOGUZ5x-rvVsN_Xonwxd5B4R_cYp0SXrgKI">
+    <title>Antoine Beltra - retired sailor</title>
+    <meta name="description" content="Digital business card of Antoine Beltra retired sailor">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="https://antoine-beltra.github.io/">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Antoine Beltra - retired sailor">
+    <meta property="og:description" content="Digital business card of Antoine Beltra retired sailor">
+    <meta property="og:url" content="https://antoine-beltra.github.io/">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="https://antoine-beltra.github.io/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Antoine Beltra - retired sailor">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Antoine Beltra - retired sailor">
+    <meta name="twitter:description" content="Digital business card of Antoine Beltra retired sailor">
+    <meta name="twitter:image" content="https://antoine-beltra.github.io/og-image.png">
+
+    <style>
+        /* Place the two .woff2 files in a /fonts folder of the repo (see README note).
+           If they are missing, the browser falls back to the CDN copy. */
+        @font-face {
+            font-family: 'OpenDyslexic';
+            src: url('fonts/opendyslexic-regular-webfont.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/madjeek-web/open-dyslexic@main/OpenDyslexic-2025/opendyslexic-regular-webfont.woff2') format('woff2');
+            font-weight: normal;
+            font-style: normal;
+            font-display: swap;
+        }
+        @font-face {
+            font-family: 'OpenDyslexic';
+            src: url('fonts/opendyslexic-bold-webfont.woff2') format('woff2'),
+                 url('https://cdn.jsdelivr.net/gh/madjeek-web/open-dyslexic@main/OpenDyslexic-2025/opendyslexic-bold-webfont.woff2') format('woff2');
+            font-weight: bold;
+            font-style: normal;
+            font-display: swap;
+        }
+
+        body {
+            background-color: black;
+            color: white;
+            text-align: center;
+            font-family: 'OpenDyslexic', sans-serif;
+            letter-spacing: 0.03em;
+            line-height: 1.5;
+            margin: 0;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #fff;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .job {
+            color: #808080;
+            margin: 15px 0;
+            font-weight: bold;
+        }
+
+        .contact {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .contact-label {
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 0 6px;
+            border-radius: 10px;
+            color: #FFA31A;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1em;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+        }
+
+        .contact-label:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .copy-btn {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            flex: 0 0 48px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            color: #FFA31A;
+            cursor: pointer;
+            padding: 0;
+            touch-action: manipulation;
+        }
+
+        .copy-btn:hover,
+        .copy-btn:active {
+            background-color: #262626;
+        }
+
+        .copy-btn:focus-visible {
+            outline: 2px solid white;
+            outline-offset: 2px;
+        }
+
+        .copy-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .qr-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
+        /* Small confirmation message (copy) */
+        .toast {
+            position: absolute;
+            bottom: calc(100% + 12px);
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: calc(100vw - 40px);
+            box-sizing: border-box;
+            background-color: #FFA31A;
+            color: black;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-weight: bold;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+            pointer-events: none;
+            overflow-wrap: anywhere;
+            z-index: 10;
+        }
+
+        .toast.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* QR code window: always centered on screen, closes with Esc or outside tap */
+        .qr-dialog {
+            box-sizing: border-box;
+            max-width: calc(100vw - 40px);
+            max-height: calc(100dvh - 40px);
+            overflow: auto;
+            background-color: #FFA31A;
+            color: black;
+            border: none;
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            font-family: inherit;
+            font-weight: bold;
+            letter-spacing: inherit;
+            line-height: inherit;
+        }
+
+        .qr-dialog::backdrop {
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        .qr-dialog img {
+            width: min(180px, 40dvh);
+            height: auto;
+            aspect-ratio: 1 / 1;
+            border-radius: 8px;
+            display: block;
+            margin: 10px auto 0;
+        }
+
+        .toast-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+
+        .toast-btn {
+            background: black;
+            color: #FFA31A;
+            border: none;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-family: inherit;
+            font-weight: bold;
+            font-size: 0.85em;
+            cursor: pointer;
+            touch-action: manipulation;
+            white-space: nowrap;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .toast-btn[hidden] {
+            display: none;
+        }
+
+        .toast-btn:hover,
+        .toast-btn:active {
+            background: #262626;
+        }
+
+        .toast-btn:focus-visible {
+            outline: 2px solid black;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+        <h1>Antoine Beltra</h1>
+        <p class="job">retired sailor</p>
+
+        <div class="contact">
+            <a class="contact-label" id="email" href="#" title="Send email">MAIL</a>
+            <button class="copy-btn" type="button" data-copy="email" title="Copy email" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+            </button>
+
+            <a class="contact-label" id="sms" href="sms:+19179671980" title="Send SMS">SMS</a>
+            <button class="copy-btn" type="button" data-copy="phone" title="Copy number" aria-label="Copy phone number">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+            </button>
+
+            <button class="copy-btn qr-btn" type="button" id="qr-open" title="Show Signal QR code" aria-label="Show Signal QR code" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M3 11h8V3H3v8zm2-6h4v4H5V5zM3 21h8v-8H3v8zm2-6h4v4H5v-4zM13 3v8h8V3h-8zm6 6h-4V5h4v4zM13 13h2v2h-2zM15 15h2v2h-2zM13 17h2v2h-2zM17 13h2v2h-2zM19 15h2v2h-2zM17 17h2v2h-2zM19 19h2v2h-2zM15 19h2v2h-2zM15 11h2v2h-2z"/>
+                </svg>
+            </button>
+            <button class="copy-btn" type="button" data-copy="handle" title="Copy handle" aria-label="Copy Signal username">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/>
+                </svg>
+            </button>
+        </div>
+    </main>
+
+    <dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+        <span id="qr-title" translate="no"></span>
+        <img src="signal.png" alt="Signal QR code" width="250" height="250">
+        <div class="toast-buttons">
+            <a class="toast-btn" id="signal-open" translate="no" href="#" target="_blank" rel="noopener noreferrer" hidden>Open Signal</a>
+            <button class="toast-btn" id="qr-close" type="button">close</button>
+        </div>
+    </dialog>
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Antoine Beltra",
+        "jobTitle": "retired sailor",
+        "url": "https://antoine-beltra.github.io/",
+        "sameAs": ["https://github.com/antoine-beltra"]
+    }
+    </script>
+
+    <script>
+        const email = "50b225trz@mozmail.com";
+        const phone = "+1 917 967 1980";
+        const handle = "beltrantoine.67";   // Signal username (no @)
+
+        // Signal username link (from the username QR code). Leave empty to hide the "Open Signal" button.
+        const signalLink = "https://signal.me/#eu/XyvZTdzGa-zqEFgpDMnp5mYq-s6Ai9I_eyH_qh6FB25CUOsUNbxFxIoNi2ulTmXw";
+
+        const copyTargets = {
+            email:  [email,  "Email copied!"],
+            phone:  [phone,  "Number copied!"],
+            handle: [handle, "Handle copied!"]
+        };
+
+        const toast = document.getElementById('toast');
+        const qrDialog = document.getElementById('qr-dialog');
+        let toastTimer;
+
+        document.getElementById('email').href = 'mailto:' + email;
+        document.getElementById('qr-title').textContent = handle;
+
+        if (signalLink) {
+            const open = document.getElementById('signal-open');
+            open.href = signalLink;
+            open.hidden = false;
+        }
+
+        function showToast(message) {
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(hideToast, 2000);
+        }
+
+        function hideToast() {
+            toast.classList.remove('show');
+        }
+
+        async function copyText(text, successMessage) {
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast(successMessage);
+                return;
+            } catch (error) { /* fall back below (in-app browsers, older devices) */ }
+
+            try {
+                const field = document.createElement('textarea');
+                field.value = text;
+                field.setAttribute('readonly', '');
+                field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px;';
+                document.body.appendChild(field);
+                field.select();
+                field.setSelectionRange(0, text.length);
+                const done = document.execCommand('copy');
+                document.body.removeChild(field);
+                if (done) {
+                    showToast(successMessage);
+                    return;
+                }
+            } catch (error) { /* handled below */ }
+
+            showToast("Copying failed. Please try again.");
+        }
+
+        document.querySelectorAll('[data-copy]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const target = copyTargets[button.dataset.copy];
+                copyText(target[0], target[1]);
+            });
+        });
+
+        document.getElementById('qr-open').addEventListener('click', function () {
+            hideToast();
+            qrDialog.showModal();
+        });
+
+        document.getElementById('qr-close').addEventListener('click', function () {
+            qrDialog.close();
+        });
+
+        // Tap outside the window to close it
+        qrDialog.addEventListener('click', function (event) {
+            if (event.target === qrDialog) {
+                qrDialog.close();
+            }
+        });
+    </script>
+</body>
+</html>
